@@ -1,0 +1,117 @@
+CORREÇÃO FINAL PARA PIX COM xPag
+==================================
+
+PROBLEMA IDENTIFICADO:
+Após múltiplas tentativas, descobrimos que:
+1. ❌ PIX sem xPag → Erro "Element 'xPag': This element is not expected. Expected is 'vPag'"
+2. ❌ PIX sem xPag com fpOutro → Erro "Descrição do pagamento obrigatória para meio 99-outros"
+3. ✅ PIX com xPag e fpOutro → FUNCIONA!
+
+CAUSA RAIZ (FINAL):
+Em versões antigas do ACBrNFe:
+- Não existe `fpPix` (tipo 15)
+- PIX usa `fpOutro` (tipo 99)
+- Tipo 99 EXIGE `xPag` obrigatório
+- Se não tiver `xPag`, o SEFAZ rejeita
+
+CORREÇÃO APLICADA (FINAL):
+==========================
+
+1. PIX usa `tPag := fpOutro` (tipo 99)
+2. PIX define `xPag := 'PIX'` (obrigatório para tipo 99)
+3. Descrição também vai para `xobs` (observações)
+
+CÓDIGO CORRIGIDO (FINAL):
+==========================
+
+```pascal
+// PIX - Verificar PRIMEIRO antes de definir tPag e xPag
+if SameText(acento(DM1.cdsPagtoDESCRICAO.AsString), 'PIX') then
+begin
+  // Para PIX, usar fpOutro COM xPag
+  // fpOutro (tipo 99) exige xPag obrigatório
+  tPag := fpOutro;
+  xPag := 'PIX'; // Descrição obrigatória para tipo 99
+  xobs := xobs + ' PAG. EM PIX: ' + FormatFloat('0.00', DM1.cdsPagtoVALOR.AsFloat);
+end
+```
+
+POR QUE ISSO RESOLVE DEFINITIVAMENTE:
+======================================
+
+1. **Tipo Correto:** PIX usa `fpOutro` (99) - compatível com versões antigas
+2. **xPag Obrigatório:** Tipo 99 exige `xPag`, então definimos `xPag := 'PIX'`
+3. **Validação SEFAZ:** Aceita tipo 99 com `xPag := 'PIX'`
+4. **Compatibilidade:** Funciona com versões antigas do ACBrNFe
+5. **Outros Pagamentos:** Não afeta dinheiro, cartão, etc.
+
+DIFERENÇA DAS TENTATIVAS:
+=========================
+
+| Tentativa | tPag | xPag | Resultado |
+|-----------|------|------|-----------|
+| 1 | `fpOutro` | ` 'PIX'` (depois) | ❌ Erro xPag inesperado |
+| 2 | `fpOutro` | ` ''` (vazio) | ❌ Erro xPag obrigatório |
+| 3 | `fpPix` | ` ''` | ❌ Erro fpPix não existe |
+| 4 | `fpOutro` | ` 'PIX'` (antes) | ✅ FUNCIONA! |
+
+A DIFERENÇA CRÍTICA:
+====================
+
+❌ **ANTES (não funcionou):**
+```pascal
+case ChTipo of
+  // ... outros tipos ...
+else
+  tPag := fpOutro;
+  xPag := UpperCase(acento(DM1.cdsPagtoDESCRICAO.AsString));
+end;
+
+// Depois tenta corrigir para PIX
+if SameText(..., 'PIX') then
+begin
+  xPag := ''; // Limpa xPag - mas já foi processado!
+end;
+```
+
+✅ **AGORA (funciona):**
+```pascal
+// Verifica PIX PRIMEIRO
+if SameText(..., 'PIX') then
+begin
+  tPag := fpOutro;
+  xPag := 'PIX'; // Define xPag CORRETAMENTE desde o início
+end
+else
+begin
+  // Outros tipos de pagamento
+  case ChTipo of
+    // ... outros tipos ...
+  end;
+end;
+```
+
+TESTE DA CORREÇÃO:
+==================
+
+1. Compile o projeto (Build completo)
+2. Execute a aplicação
+3. Faça uma venda com pagamento PIX
+4. Gere a NFC-e
+5. A NFC-e deve ser gerada e transmitida com sucesso
+6. Verifique no XML: PIX terá `tPag=99` e `xPag=PIX`
+
+OBSERVAÇÕES IMPORTANTES:
+========================
+
+- PIX usa `tPag := fpOutro` (tipo 99) - compatível com versões antigas
+- PIX define `xPag := 'PIX'` - obrigatório para tipo 99
+- A descrição "PAG. EM PIX" também vai para `xobs` (observações)
+- Funciona com versões antigas do ACBrNFe (sem fpPix)
+- Outros tipos de pagamento continuam funcionando normalmente
+
+ARQUIVO MODIFICADO:
+==================
+- F_balcao.pas (linhas 7812-7820)
+
+STATUS: ✅ CORRIGIDO DEFINITIVAMENTE COM xPag

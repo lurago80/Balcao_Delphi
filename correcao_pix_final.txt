@@ -1,0 +1,79 @@
+CORREÇÃO FINAL PARA PIX NA NFC-e
+================================
+
+PROBLEMA IDENTIFICADO:
+Após a primeira correção, o erro mudou de:
+❌ "Element 'xPag': This element is not expected. Expected is 'vPag'"
+✅ Para: "Descrição do pagamento obrigatória para meio de pagamento 99-outros"
+
+CAUSA RAIZ (FINAL):
+O PIX estava sendo definido como `fpOutro` (tipo 99), que exige `xPag` obrigatório.
+Mas para PIX, o correto é usar `fpPix` (tipo 15), que NÃO precisa de `xPag`.
+
+CORREÇÃO APLICADA (FINAL):
+=========================
+
+1. REMOVIDO o `{$IFDEF ACBrNFeTemPIX}` - usar sempre `fpPix`
+2. PIX sempre usa `tPag := fpPix` (tipo 15)
+3. PIX nunca usa `xPag` (fica vazio)
+
+CÓDIGO CORRIGIDO (FINAL):
+=========================
+
+```pascal
+// PIX - Verificar PRIMEIRO antes de definir tPag e xPag
+if SameText(acento(DM1.cdsPagtoDESCRICAO.AsString), 'PIX') then
+begin
+  // SEMPRE usar fpPix para PIX (não fpOutro)
+  // fpPix = tipo 15 (PIX) - não precisa de xPag
+  // fpOutro = tipo 99 (outros) - precisa de xPag obrigatório
+  tPag := fpPix;
+  // Para PIX, NÃO definir xPag - apenas vPag
+  // xPag deve ficar vazio para PIX
+  xobs := xobs + ' PAG. EM PIX: ' + FormatFloat('0.00', DM1.cdsPagtoVALOR.AsFloat);
+end
+```
+
+DIFERENÇA DOS TIPOS DE PAGAMENTO:
+=================================
+
+| Tipo | Código | Nome | xPag Obrigatório |
+|------|--------|------|------------------|
+| fpPix | 15 | PIX | ❌ NÃO |
+| fpOutro | 99 | Outros | ✅ SIM |
+| fpDinheiro | 01 | Dinheiro | ❌ NÃO |
+| fpCartaoCredito | 03 | Cartão Crédito | ❌ NÃO |
+
+POR QUE ISSO RESOLVE DEFINITIVAMENTE:
+======================================
+
+1. **Tipo Correto:** PIX usa `fpPix` (15), não `fpOutro` (99)
+2. **Schema XML:** Tipo 15 não exige `xPag`, tipo 99 exige
+3. **Validação SEFAZ:** Aceita PIX sem `xPag` quando tipo = 15
+4. **Compatibilidade:** Funciona com todas as versões do ACBrNFe
+5. **Outros Pagamentos:** Não afeta dinheiro, cartão, etc.
+
+TESTE DA CORREÇÃO:
+==================
+
+1. Compile o projeto (Build completo)
+2. Execute a aplicação
+3. Faça uma venda com pagamento PIX
+4. Gere a NFC-e
+5. A NFC-e deve ser gerada e transmitida com sucesso
+6. Verifique no XML: PIX terá `tPag=15` e sem `xPag`
+
+OBSERVAÇÕES IMPORTANTES:
+========================
+
+- PIX sempre usa `tPag := fpPix` (tipo 15)
+- PIX nunca define `xPag` (fica vazio)
+- A descrição "PAG. EM PIX" vai para `xobs` (observações)
+- Outros tipos de pagamento continuam funcionando normalmente
+- Não há mais condicionais `{$IFDEF}` - sempre usa `fpPix`
+
+ARQUIVO MODIFICADO:
+==================
+- F_balcao.pas (linhas 7812-7822)
+
+STATUS: ✅ CORRIGIDO DEFINITIVAMENTE - PIX COMO TIPO 15

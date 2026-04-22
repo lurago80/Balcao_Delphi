@@ -1,0 +1,56 @@
+REVERSÃO DAS VALIDAÇÕES - VOLTANDO AO ESTADO FUNCIONAL
+======================================================
+
+PROBLEMA:
+As validações adicionais que implementei para diagnosticar o problema na máquina do cliente estão causando erros na sua máquina também.
+
+SOLUÇÃO APLICADA:
+================
+
+REVERTIDO para a versão que estava funcionando:
+```pascal
+dm1.ACBrNFe1.NotasFiscais.GerarNFe;
+dm1.ACBrNFe1.NotasFiscais.Assinar;
+if DM1.ACBrNFe1.Enviar('1', False, True) then
+  sTransmitida;
+```
+
+MANTIDO apenas:
+- ✅ Correção do PIX (fpDinheiro + mpOutros)
+- ✅ Validações de CSC/IdToken
+- ✅ Correção do QR-Code
+
+REMOVIDO:
+- ❌ Validações de ACBrNFe inicializado
+- ❌ Validações de dados da venda
+- ❌ Validações de XML gerado
+- ❌ Mensagens de debug
+
+STATUS ATUAL:
+=============
+
+✅ **PIX funcionando** (fpDinheiro + mpOutros)
+✅ **NFC-e gerando** (versão limpa)
+✅ **Sem validações problemáticas**
+
+PRÓXIMOS PASSOS:
+================
+
+1. **Teste na sua máquina** - deve funcionar normalmente
+2. **Se funcionar**, envie para o cliente
+3. **Se der erro na máquina do cliente**, o problema é específico do ambiente dele
+
+POSSÍVEIS CAUSAS DO ERRO NA MÁQUINA DO CLIENTE:
+==============================================
+
+1. **Versão diferente do ACBrNFe**
+2. **Bibliotecas ausentes ou corrompidas**
+3. **Configurações do Windows diferentes**
+4. **Certificado digital com problema**
+5. **Dependências não instaladas**
+
+ARQUIVO MODIFICADO:
+==================
+- F_balcao.pas (linhas 7933-7936) - Revertido para versão funcional
+
+STATUS: ✅ REVERTIDO PARA VERSÃO FUNCIONAL

@@ -1,0 +1,94 @@
+CORREÇÃO PARA ERRO NA LINHA 7916 - GerarNFe
+===========================================
+
+PROBLEMA IDENTIFICADO:
+O erro está ocorrendo especificamente na linha 7916:
+```pascal
+dm1.ACBrNFe1.NotasFiscais.GerarNFe;
+```
+
+CORREÇÃO APLICADA:
+=================
+
+Adicionado tratamento de erro específico para capturar o problema:
+
+```pascal
+// Gerar NFC-e com tratamento de erro específico
+try
+  dm1.ACBrNFe1.NotasFiscais.GerarNFe;
+except
+  on E: Exception do
+  begin
+    ShowMessage('Erro ao gerar NFC-e (linha 7916):' + #13#10 +
+               'Mensagem: ' + E.Message + #13#10 +
+               'Tipo: ' + E.ClassName + #13#10 +
+               'Verifique as configurações do ACBrNFe.');
+    Exit;
+  end;
+end;
+```
+
+POSSÍVEIS CAUSAS DO ERRO:
+========================
+
+1. **Dados incompletos na NFC-e:**
+   - Emitente não configurado
+   - Destinatário com dados inválidos
+   - Itens sem informações obrigatórias
+
+2. **Configurações do ACBrNFe:**
+   - Certificado digital inválido
+   - CSC/IdToken incorretos
+   - Ambiente (homologação/produção) mal configurado
+
+3. **Problemas de validação:**
+   - Schema XML inválido
+   - Campos obrigatórios ausentes
+   - Valores fora do padrão
+
+4. **Problemas de dependências:**
+   - Bibliotecas ACBr corrompidas
+   - DLLs ausentes ou incompatíveis
+
+INSTRUÇÕES PARA TESTE:
+=====================
+
+1. **Compile o projeto** com a correção
+2. **Execute a aplicação**
+3. **Faça uma venda com PIX**
+4. **Observe a mensagem de erro** que aparecer:
+
+   **Se aparecer erro específico:**
+   - Analise a mensagem exata
+   - Verifique o tipo de exceção
+   - Corrija conforme necessário
+
+   **Se não aparecer erro:**
+   - A NFC-e foi gerada com sucesso
+   - O problema foi resolvido
+
+SOLUÇÕES BASEADAS NO TIPO DE ERRO:
+=================================
+
+**Se for erro de "Dados incompletos":**
+- Verificar configurações do emitente
+- Verificar dados do cliente
+- Verificar itens da venda
+
+**Se for erro de "Certificado":**
+- Verificar se o certificado está válido
+- Verificar se está no ambiente correto
+
+**Se for erro de "Schema XML":**
+- Verificar versão do ACBrNFe
+- Verificar configurações de validação
+
+**Se for erro de "Biblioteca":**
+- Reinstalar ACBrNFe
+- Verificar dependências
+
+ARQUIVO MODIFICADO:
+==================
+- F_balcao.pas (linhas 7917-7929)
+
+STATUS: 🔧 AGUARDANDO TESTE COM TRATAMENTO DE ERRO

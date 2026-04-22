@@ -1,0 +1,112 @@
+════════════════════════════════════════════════════════════════
+  DIAGNÓSTICO FINAL - ERRO "XmlNode não pode ser nulo"
+  Cliente: Digisat Suite G5
+  Status: DLLs copiadas ✓ | Certificado OK ✓
+════════════════════════════════════════════════════════════════
+
+SITUAÇÃO ATUAL:
+✅ DLLs XML copiadas para C:\digisat\suiteg5\pedidos\
+✅ Certificado digital funcionando perfeitamente
+❌ Erro "XmlNode não pode ser nulo" ainda persiste
+
+════════════════════════════════════════════════════════════════
+POSSÍVEIS CAUSAS RESTANTES:
+════════════════════════════════════════════════════════════════
+
+1. CONFIGURAÇÃO DO BANCO DE DADOS
+   - TIPO_APLICATIVO ≠ 'N' (deve ser 'N' para NFCe)
+   - AMBIENTE incorreto (0=Homologação, 1=Produção)
+   - UF não configurada corretamente
+   - IDTOKEN e TOKEN não configurados
+   - XMLSIGN incorreto (0=msxml5, 1=msxml6)
+
+2. MSXML5 NÃO REGISTRADO
+   - DLLs copiadas mas não registradas no sistema
+   - Necessário executar: regsvr32 msxml5.dll
+
+3. CONFIGURAÇÃO DO CERTIFICADO NO BANCO
+   - Caminho do certificado incorreto
+   - Senha do certificado incorreta
+   - Certificado não acessível pelo sistema
+
+4. PROBLEMA DE PERMISSÕES
+   - Sistema não executando como Administrador
+   - Antivírus bloqueando DLLs
+   - Permissões insuficientes na pasta
+
+5. CONFLITO DE VERSÕES
+   - MSXML5 vs MSXML6
+   - DLLs incompatíveis
+   - Versões antigas do ACBr
+
+════════════════════════════════════════════════════════════════
+SOLUÇÕES PRIORITÁRIAS:
+════════════════════════════════════════════════════════════════
+
+SOLUÇÃO 1 - VERIFICAR CONFIGURAÇÃO DO BANCO:
+1. Abra o sistema
+2. Vá em Configurações > NFCe
+3. Verifique se:
+   - TIPO_APLICATIVO = 'N'
+   - AMBIENTE = 0 (Homologação) ou 1 (Produção)
+   - UF está correta
+   - Certificado está configurado
+   - Caminho do certificado está correto
+   - IDTOKEN e TOKEN estão configurados
+4. Salve as configurações
+5. Reinicie o sistema
+
+SOLUÇÃO 2 - REGISTRAR MSXML5:
+1. Abra o Prompt de Comando como Administrador
+2. Navegue para: C:\digisat\suiteg5\pedidos\
+3. Execute: regsvr32 msxml5.dll
+4. Execute: regsvr32 msxml5r.dll
+5. Reinicie o computador
+
+SOLUÇÃO 3 - TESTAR COM HOMOLOGAÇÃO:
+1. Mude temporariamente para homologação (AMBIENTE = 0)
+2. Teste se a NFCe funciona
+3. Se funcionar, o problema é no certificado de produção
+
+SOLUÇÃO 4 - EXECUTAR COMO ADMINISTRADOR:
+1. Clique com botão direito no executável
+2. Selecione "Executar como administrador"
+3. Teste novamente
+
+SOLUÇÃO 5 - VERIFICAR LOGS:
+1. Procure por arquivos .log em: C:\digisat\suiteg5\pedidos\
+2. Verifique se há erros mais específicos
+3. Procure por "XmlNode" ou "XML" nos logs
+
+════════════════════════════════════════════════════════════════
+TESTE ESPECÍFICO:
+════════════════════════════════════════════════════════════════
+
+1. Execute o sistema como Administrador
+2. Vá em Configurações > NFCe
+3. Verifique TODAS as configurações
+4. Salve as configurações
+5. Reinicie o sistema
+6. Tente emitir uma NFCe de teste
+7. Se der erro, verifique os logs
+
+════════════════════════════════════════════════════════════════
+PRÓXIMOS PASSOS:
+════════════════════════════════════════════════════════════════
+
+1. Execute o script: verificar_config_banco.bat
+2. Execute o script: teste_msxml5_cliente.bat
+3. Execute o script: verificar_config_acbr.bat
+4. Siga as soluções prioritárias
+5. Teste novamente
+
+════════════════════════════════════════════════════════════════
+CONTATO:
+════════════════════════════════════════════════════════════════
+
+Se o problema persistir após seguir todas as soluções:
+1. Anote a mensagem de erro exata
+2. Verifique os logs do sistema
+3. Entre em contato com o suporte técnico
+
+════════════════════════════════════════════════════════════════

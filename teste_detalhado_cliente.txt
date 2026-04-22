@@ -1,0 +1,67 @@
+TESTE DETALHADO - CAPTURAR ERRO ESPECÍFICO NA GERAÇÃO
+====================================================
+
+PROBLEMA ATUAL:
+Os dados estão corretos (funcionaram na sua máquina), mas a geração da NFC-e está falhando na máquina do cliente.
+
+VALIDAÇÕES ADICIONADAS:
+======================
+
+1. **Mostra dados antes da geração:**
+   - Número de itens na venda
+   - Total da venda
+   - CPF/CNPJ do emitente
+
+2. **Captura erro específico:**
+   - Se houver erro, mostra a mensagem exata
+   - Mostra o tipo de exceção
+
+3. **Confirma sucesso:**
+   - Se gerar com sucesso, mostra o count de notas
+
+INSTRUÇÕES PARA O TESTE:
+========================
+
+1. **Compile o projeto** com as novas validações
+2. **Execute a aplicação**
+3. **Faça uma venda com PIX**
+4. **Observe as mensagens que aparecerem:**
+
+   **Primeira mensagem (antes da geração):**
+   ```
+   Iniciando geração da NFC-e...
+   Itens: [número]
+   Total: [valor]
+   Emitente: [CPF/CNPJ]
+   ```
+
+   **Segunda mensagem (após tentar gerar):**
+   - Se SUCESSO: "NFC-e gerada com sucesso! Count: 1"
+   - Se ERRO: "ERRO ao gerar NFC-e: [mensagem específica]"
+
+5. **Me envie TODAS as mensagens** que aparecerem
+
+ANÁLISE DAS POSSÍVEIS CAUSAS:
+============================
+
+**Se aparecer erro específico:**
+- Problema: Erro na geração da NFC-e
+- Solução: Analisar a mensagem específica
+
+**Se não aparecer a primeira mensagem:**
+- Problema: Código não está sendo executado
+- Solução: Verificar se a função está sendo chamada
+
+**Se aparecer "Count: 0" após sucesso:**
+- Problema: Geração aparentemente funcionou, mas não criou nota
+- Solução: Verificar configurações do ACBrNFe
+
+**Se aparecer erro de biblioteca:**
+- Problema: Dependências do ACBrNFe
+- Solução: Instalar redistributáveis ou copiar DLLs
+
+ARQUIVO MODIFICADO:
+==================
+- F_balcao.pas (linhas 7972-7992)
+
+STATUS: 🔍 AGUARDANDO MENSAGENS DETALHADAS DO CLIENTE

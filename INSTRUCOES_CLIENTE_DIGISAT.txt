@@ -1,0 +1,135 @@
+════════════════════════════════════════════════════════════════
+  INSTRUÇÕES PARA RESOLVER ERRO "XmlNode não pode ser nulo"
+  Sistema: Digisat Suite G5 - Pedidos
+  Caminho: C:\digisat\suiteg5\pedidos\
+  Data: 04/10/2025
+════════════════════════════════════════════════════════════════
+
+PROBLEMA IDENTIFICADO:
+- Erro "XmlNode não pode ser nulo" ao emitir NFCe
+- Falta de DLLs XML necessárias para processamento
+
+════════════════════════════════════════════════════════════════
+PASSO 1: COPIAR DLLs XML
+════════════════════════════════════════════════════════════════
+
+Copie TODAS as 17 DLLs desta pasta para:
+C:\digisat\suiteg5\pedidos\
+
+IMPORTANTE: 
+- Sobrescreva os arquivos se já existirem
+- Certifique-se de que todas as DLLs foram copiadas
+
+DLLs NECESSÁRIAS:
+✓ msxml5.dll e msxml5r.dll (Microsoft XML)
+✓ libxml2-2.dll (LibXML2)
+✓ libxslt-1.dll (LibXSLT)
+✓ libxmlsec1.dll (XML Security)
+✓ libxmlsec1-openssl.dll (XML Security OpenSSL)
+✓ libeay32.dll e ssleay32.dll (OpenSSL legacy)
+✓ libcrypto-1_1.dll e libssl-1_1.dll (OpenSSL)
+✓ iconv.dll (Conversão de caracteres)
+✓ zlib1.dll (Compressão)
+✓ libcharset-1.dll (Charset)
+✓ libiconv-2.dll (Iconv)
+✓ libintl-8.dll (Internacionalização)
+✓ libgcc_s_seh-1.dll (GCC)
+✓ libwinpthread-1.dll (Threads)
+
+════════════════════════════════════════════════════════════════
+PASSO 2: INSTALAR VISUAL C++ REDISTRIBUTABLE
+════════════════════════════════════════════════════════════════
+
+Baixe e instale na máquina do cliente:
+
+Link de download:
+https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+Ou procure por: "Visual C++ Redistributable 2015-2022 x64"
+
+════════════════════════════════════════════════════════════════
+PASSO 3: REGISTRAR DLLs MSXML5
+════════════════════════════════════════════════════════════════
+
+1. Abra o Prompt de Comando como Administrador
+2. Navegue para: C:\digisat\suiteg5\pedidos\
+3. Execute os comandos:
+   regsvr32 msxml5.dll
+   regsvr32 msxml5r.dll
+4. Reinicie o computador
+
+════════════════════════════════════════════════════════════════
+PASSO 4: VERIFICAR CONFIGURAÇÃO DO BANCO
+════════════════════════════════════════════════════════════════
+
+Verifique no banco de dados (pasta C:\digisat\suiteg5\pedidos\dados\):
+
+1. TIPO_APLICATIVO = 'N' (para NFCe)
+2. AMBIENTE = 0 (Homologação) ou 1 (Produção)
+3. UF está configurada corretamente
+4. Certificado digital está configurado
+5. Caminho do certificado está correto
+
+════════════════════════════════════════════════════════════════
+PASSO 5: VERIFICAR CERTIFICADO DIGITAL
+════════════════════════════════════════════════════════════════
+
+1. Abra o certificado digital
+2. Verifique se não está expirado
+3. Teste se consegue assinar um documento
+4. Verifique se a senha está correta
+5. Verifique se o caminho no banco está correto
+
+════════════════════════════════════════════════════════════════
+PASSO 6: TESTAR NFCe
+════════════════════════════════════════════════════════════════
+
+1. Feche completamente o sistema (se estiver aberto)
+2. Aguarde 10 segundos
+3. Abra o sistema novamente
+4. Tente emitir uma NFCe de teste
+5. O erro "XmlNode não pode ser nulo" deve estar resolvido!
+
+════════════════════════════════════════════════════════════════
+SE O ERRO PERSISTIR:
+════════════════════════════════════════════════════════════════
+
+1. TESTE COM HOMOLOGAÇÃO:
+   - Mude temporariamente para homologação (AMBIENTE = 0)
+   - Teste se a NFCe funciona
+   - Se funcionar, o problema pode ser no certificado de produção
+
+2. VERIFIQUE OS LOGS:
+   - Procure por arquivos .log em: C:\digisat\suiteg5\pedidos\
+   - Verifique se há erros mais específicos
+   - Procure por "XmlNode" ou "XML" nos logs
+
+3. EXECUTE COMO ADMINISTRADOR:
+   - Clique com botão direito no executável
+   - Selecione "Executar como administrador"
+
+4. VERIFIQUE O ANTIVÍRUS:
+   - Certifique-se de que o antivírus não está bloqueando as DLLs
+   - Adicione a pasta C:\digisat\suiteg5\pedidos\ às exceções
+
+════════════════════════════════════════════════════════════════
+ESTRUTURA DE PASTAS ESPERADA:
+════════════════════════════════════════════════════════════════
+
+C:\digisat\suiteg5\pedidos\
+├── *.exe (executável do sistema)
+├── *.dll (todas as DLLs necessárias)
+├── dados\ (banco de dados)
+│   └── *.fdb (arquivos do Firebird)
+└── logs\ (arquivos de log - se existir)
+
+════════════════════════════════════════════════════════════════
+CONTATO:
+════════════════════════════════════════════════════════════════
+
+Se o problema persistir após seguir todos os passos:
+1. Anote a mensagem de erro exata
+2. Verifique os logs do sistema
+3. Entre em contato com o suporte técnico
+
+════════════════════════════════════════════════════════════════

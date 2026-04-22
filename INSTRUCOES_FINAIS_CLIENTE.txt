@@ -1,0 +1,72 @@
+================================================================
+  INSTRUÇÕES FINAIS PARA O CLIENTE - ERRO XMLNODE
+================================================================
+
+PROBLEMA IDENTIFICADO:
+O erro "XmlNode não pode ser nulo" é causado por uma versão limitada do ACBr
+compilada sem suporte completo para XMLSec e OpenSSL.
+
+================================================================
+  SOLUÇÕES DISPONÍVEIS
+================================================================
+
+SOLUÇÃO 1 - BIBLIOTECAS COMPLETAS (TESTE PRIMEIRO):
+1. Copie TODAS as bibliotecas de: C:\Users\usuario\Desktop\Bibliotecas_Completas_Para_Cliente\
+   Para: C:\digisat\suiteg5\pedidos\
+
+2. Execute como Administrador:
+   regsvr32 msxml5.dll
+
+3. Reinicie o computador
+
+4. Teste a emissão de NFCe
+
+================================================================
+  SE AINDA DER ERRO - SOLUÇÕES DEFINITIVAS
+================================================================
+
+SOLUÇÃO 2 - CONTATAR DESENVOLVEDOR:
+- Sistema: Digisat Suite G5
+- Problema: ACBr compilado sem suporte completo
+- Solicite: Versão atualizada com ACBr completo
+- Explique: Erro "XmlNode não pode ser nulo" devido à compilação limitada
+
+SOLUÇÃO 3 - SOLICITAR PATCH:
+- Peça um patch específico para corrigir o problema
+- Aplique na máquina do cliente
+- Teste a emissão de NFCe
+
+SOLUÇÃO 4 - WORKAROUND TEMPORÁRIO:
+- Use sistema de contingência
+- Emita NFCe manualmente via SEFAZ
+- Aguarde atualização do sistema
+
+================================================================
+  CONFIGURAÇÕES CORRETAS NO BANCO
+================================================================
+
+TIPO_EMISSAO = 0 (teNormal)
+XMLSIGN = 0 (msxml5)
+CRYPTLIB = 0 (cryOpenSSL)
+HTTPLIB = 0 (httpOpenSSL)
+AMBIENTE = 0 (Homologação) ou 1 (Produção)
+
+================================================================
+  CONCLUSÃO
+================================================================
+
+O problema NÃO é de configuração, DLLs ou certificado.
+O problema é na VERSÃO DO ACBr compilada sem suporte completo.
+
+A única solução definitiva é atualizar o sistema com uma versão
+do ACBr que tenha suporte completo para XMLSec e OpenSSL.
+
+================================================================
+  CONTATO PARA SUPORTE
+================================================================
+
+Entre em contato com o desenvolvedor do Digisat Suite G5
+e solicite uma versão atualizada com ACBr completo.
+
+Explique que o erro "XmlNode não pode ser nulo" é causado por
+uma compilação limitada do ACBr sem suporte para XMLSec.

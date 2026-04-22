@@ -1,0 +1,107 @@
+CORREÇÃO DETALHADA PARA ERRO DE HASH DO QR-CODE
+================================================
+
+PROBLEMA IDENTIFICADO:
+O erro "Rejeição: Código de Hash no QR-Code difere do calculado" está ocorrendo na linha 8294 do arquivo F_balcao.pas durante o envio da NFC-e.
+
+CAUSA RAIZ:
+1. Versão do QR-Code incompatível (veqr200 vs veqr100)
+2. Configuração incorreta do CSC/IdToken
+3. Caracteres especiais ou espaços nos campos CSC/IdToken
+
+CORREÇÕES IMPLEMENTADAS:
+========================
+
+1. CONFIGURAÇÃO DA VERSÃO DO QR-CODE:
+   - Forçado o uso da versão veqr100 (mais estável)
+   - Fallback para veqr200 se veqr100 não estiver disponível
+
+2. LIMPEZA E VALIDAÇÃO DO CSC/IdToken:
+   - Remoção de espaços e quebras de linha
+   - Validação se os campos estão preenchidos
+   - Exibição de mensagem de erro se não estiverem configurados
+
+3. CÓDIGO IMPLEMENTADO:
+   ```pascal
+   // *** CORREÇÃO PARA ERRO DE HASH DO QR-CODE ***
+   // Garantir que a configuração do ACBrNFe esteja correta antes de gerar a nota
+   
+   // 1. Configurar versão do QR-Code
+   try
+     DM1.ACBrNFe1.Configuracoes.Geral.VersaoQRCode := veqr100;
+   except
+     // Se veqr100 não estiver disponível, usar a versão padrão
+     DM1.ACBrNFe1.Configuracoes.Geral.VersaoQRCode := veqr200;
+   end;
+   
+   // 2. Verificar e limpar CSC/IdToken
+   DM1.ACBrNFe1.Configuracoes.Geral.IdCSC := Trim(StringReplace(StringReplace(DM1.ACBrNFe1.Configuracoes.Geral.IdCSC, ' ', '', [rfReplaceAll]), #13#10, '', [rfReplaceAll]));
+   DM1.ACBrNFe1.Configuracoes.Geral.CSC := Trim(StringReplace(StringReplace(DM1.ACBrNFe1.Configuracoes.Geral.CSC, ' ', '', [rfReplaceAll]), #13#10, '', [rfReplaceAll]));
+   
+   // 3. Verificar se CSC/IdToken estão configurados
+   if (DM1.ACBrNFe1.Configuracoes.Geral.IdCSC = '') or (DM1.ACBrNFe1.Configuracoes.Geral.CSC = '') then
+   begin
+     ShowMessage('CSC/IdToken não configurados corretamente!' + #13#10 + 
+                'IdCSC: ' + DM1.ACBrNFe1.Configuracoes.Geral.IdCSC + #13#10 +
+                'CSC: ' + DM1.ACBrNFe1.Configuracoes.Geral.CSC);
+     Exit;
+   end;
+   ```
+
+VERIFICAÇÕES ADICIONAIS NECESSÁRIAS:
+====================================
+
+1. CONFIGURAÇÃO DO BANCO DE DADOS:
+   - Verificar se os campos IDTOKEN e TOKEN estão preenchidos na tabela de configuração
+   - Verificar se não há espaços ou caracteres especiais nos valores
+
+2. CONFIGURAÇÃO DO AMBIENTE:
+   - Verificar se o ambiente (homologação/produção) está correto
+   - Verificar se o certificado digital está válido
+
+3. CONFIGURAÇÃO DO SEFAZ:
+   - Verificar se o CSC/IdToken estão corretos no portal do SEFAZ
+   - Verificar se a empresa está habilitada para NFC-e
+
+TESTE DA CORREÇÃO:
+==================
+
+1. Compile o projeto
+2. Execute a aplicação
+3. Tente gerar uma NFC-e
+4. Se aparecer a mensagem de erro sobre CSC/IdToken, verifique a configuração no banco
+5. Se o erro de hash persistir, verifique se a versão do ACBrNFe é compatível
+
+POSSÍVEIS PROBLEMAS ADICIONAIS:
+================================
+
+1. VERSÃO DO ACBrNFe:
+   - Se a versão for muito antiga, pode não suportar veqr100
+   - Neste caso, a correção usará veqr200 automaticamente
+
+2. CONFIGURAÇÃO DO SEFAZ:
+   - Se o CSC/IdToken estiver incorreto no SEFAZ, o erro persistirá
+   - Verificar no portal do SEFAZ se os valores estão corretos
+
+3. CERTIFICADO DIGITAL:
+   - Se o certificado estiver vencido ou inválido, pode causar problemas
+   - Verificar a validade do certificado
+
+ARQUIVOS MODIFICADOS:
+=====================
+- F_balcao.pas (linha 7901-7929)
+
+INSTRUÇÕES DE TESTE:
+====================
+1. Faça backup do arquivo original
+2. Aplique as correções
+3. Compile o projeto
+4. Teste a geração de NFC-e
+5. Se o erro persistir, verifique as configurações do banco e SEFAZ
+
+OBSERVAÇÕES:
+============
+- A correção é compatível com versões antigas e novas do ACBrNFe
+- As validações adicionais ajudam a identificar problemas de configuração
+- O código é defensivo e não quebra se houver problemas de compatibilidade
+

@@ -1,0 +1,156 @@
+═══════════════════════════════════════════════════════════════
+ SOLUÇÃO PARA ERRO 31 - BALANÇA NÃO FUNCIONA
+═══════════════════════════════════════════════════════════════
+
+PROBLEMA: Communication error 31 - Um dispositivo conectado ao sistema não está funcionando
+
+CAUSAS COMUNS:
+1. Porta COM não existe ou está configurada errada
+2. Driver USB-Serial não instalado corretamente  
+3. Cabo USB com problema ou mal conectado
+4. Porta sendo usada por outro programa
+5. Permissões insuficientes
+
+═══════════════════════════════════════════════════════════════
+ SOLUÇÃO IMPLEMENTADA NO SISTEMA
+═══════════════════════════════════════════════════════════════
+
+O sistema FOI ATUALIZADO com DETECÇÃO AUTOMÁTICA de porta:
+
+1. PRIMEIRA TENTATIVA: Usa a porta configurada no LOCKED.INI
+2. SEGUNDA TENTATIVA: DETECTA AUTOMATICAMENTE a porta disponível
+   - Testa: COM3, COM1, COM2, COM4, COM5, COM6, COM7, COM8
+   - Usa a primeira que responder
+
+IMPORTANTE: Agora o sistema tenta se recuperar automaticamente!
+
+═══════════════════════════════════════════════════════════════
+ PASSO A PASSO PARA RESOLVER
+═══════════════════════════════════════════════════════════════
+
+PASSO 1: EXECUTE O DIAGNÓSTICO
+------------------------------
+Clique duas vezes em:
+   DIAGNOSTICAR_PORTAS_COM.bat
+
+Isso vai mostrar:
+✓ Quais portas COM existem no Windows
+✓ Quais portas podem ser abertas
+✓ Status dos drivers
+✓ Recomendação de qual PORBAL usar
+
+
+PASSO 2: SE NENHUMA PORTA FOR ENCONTRADA
+-----------------------------------------
+Isso significa problema de driver. FAÇA:
+
+A) Verifique o cabo USB
+   - Desconecte e reconecte
+   - Tente outra porta USB do computador
+   - Teste outro cabo USB se possível
+
+B) Instale o driver CH340 (conversor mais comum)
+   Link: https://www.wch.cn/downloads/CH341SER_ZIP.html
+   
+   OU procure por "driver CH340" no Google
+   
+   Passos:
+   1. Baixe o driver
+   2. Descompacte o arquivo
+   3. Execute SETUP.EXE como Administrador
+   4. Reinicie o computador
+   5. Execute DIAGNOSTICAR_PORTAS_COM.bat novamente
+
+
+PASSO 3: SE ENCONTROU PORTAS
+-----------------------------
+O diagnóstico vai sugerir qual PORBAL usar.
+
+Exemplo de resultado:
+   Para COM3: PORBAL=2
+   Para COM1: PORBAL=0
+
+Edite o arquivo LOCKED.INI e ajuste:
+   PORBAL=2    (para COM3)
+   VELBAL=0    (para 2400 bps)
+
+
+PASSO 4: TESTE O SISTEMA
+-------------------------
+1. Recompile o projeto (se ainda não recompilou)
+2. Execute o sistema
+3. Tente pesar na balança
+
+AGORA: O sistema vai tentar outras portas automaticamente
+se a configurada não funcionar!
+
+
+═══════════════════════════════════════════════════════════════
+ CONFIGURAÇÕES DO LOCKED.INI
+═══════════════════════════════════════════════════════════════
+
+PORBAL (Porta COM):
+   PORBAL=0  →  COM1
+   PORBAL=1  →  COM2
+   PORBAL=2  →  COM3
+   PORBAL=3  →  COM4
+   PORBAL=4  →  COM5
+
+VELBAL (Velocidade):
+   VELBAL=0  →  2400 bps  ← MAIS COMUM PARA TOLEDO
+   VELBAL=1  →  4800 bps
+   VELBAL=2  →  9600 bps
+
+
+═══════════════════════════════════════════════════════════════
+ VERIFICAÇÕES ADICIONAIS
+═══════════════════════════════════════════════════════════════
+
+1. Balança ligada?
+   - Verifique se está recebendo energia
+   - LED aceso?
+
+2. Cabo correto?
+   - Deve ser cabo USB-Serial
+   - Algumas balanças usam cabo específico
+
+3. Configuração da balança?
+   - Algumas balanças têm chave de velocidade
+   - Verifique manual para configurar 2400 bps
+
+4. Outro programa usando a porta?
+   - Feche programas de terminal serial
+   - Feche Arduino IDE, PuTTY, etc.
+
+5. Execute como Administrador?
+   - Clique direito no executável
+   - "Executar como administrador"
+
+
+═══════════════════════════════════════════════════════════════
+ ARQUIVOS CRIADOS
+═══════════════════════════════════════════════════════════════
+
+✓ DIAGNOSTICAR_PORTAS_COM.bat
+   → Diagnóstico completo das portas COM
+
+✓ diagnosticar_portas_com.ps1
+   → Script PowerShell (usado pelo BAT)
+
+✓ SOLUCAO_ERRO_31_BALANCA.txt
+   → Este arquivo de instruções
+
+
+═══════════════════════════════════════════════════════════════
+ SUPORTE
+═══════════════════════════════════════════════════════════════
+
+Se após seguir todos os passos o problema persistir:
+
+1. Execute DIAGNOSTICAR_PORTAS_COM.bat
+2. Tire foto/screenshot do resultado
+3. Tire foto/screenshot do Gerenciador de Dispositivos
+   (Win+X → Gerenciador de Dispositivos → Portas COM)
+4. Entre em contato com suporte técnico
+
+═══════════════════════════════════════════════════════════════

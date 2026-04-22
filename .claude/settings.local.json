@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -n \"^//procedure TfrmTransferencia\\\\.\" \"c:/vs_code/balcao/fontes/ufrmTransferencia.pas\")"
+    ]
+  }
+}

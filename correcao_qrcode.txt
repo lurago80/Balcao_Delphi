@@ -1,0 +1,54 @@
+CORREÇÃO PARA ERRO DE HASH DO QR-CODE
+
+PROBLEMA IDENTIFICADO:
+O erro "Rejeição: Código de Hash no QR-Code difere do calculado" está ocorrendo porque a versão do QR-Code configurada (veqr200) pode não estar compatível com a versão do ACBrNFe ou com as configurações do SEFAZ.
+
+LOCALIZAÇÃO DO PROBLEMA:
+Arquivo: F_balcao.pas
+Linha: 10026
+Código atual:
+    {$IF Declared(veqr200)}
+      VersaoQRCode := veqr200;
+    {$IFEND}
+
+CORREÇÕES NECESSÁRIAS:
+
+1. ALTERAR VERSÃO DO QR-CODE:
+   Substituir a linha 10026:
+   DE: VersaoQRCode := veqr200;
+   PARA: VersaoQRCode := veqr100;
+
+2. VERIFICAR CONFIGURAÇÃO DO CSC/IdToken:
+   - Verificar se os valores de CSC e IdToken estão corretos
+   - Verificar se não há espaços ou caracteres especiais
+   - Verificar se estão configurados para o ambiente correto (homologação/produção)
+
+3. VERIFICAR CONFIGURAÇÃO DO AMBIENTE:
+   - Verificar se o ambiente (homologação/produção) está configurado corretamente
+   - Verificar se o certificado digital está válido
+
+4. CÓDIGO CORRIGIDO SUGERIDO:
+   {$IF Declared(veqr100)}
+     VersaoQRCode := veqr100;
+   {$ELSE}
+     VersaoQRCode := veqr200;
+   {$IFEND}
+
+5. ALTERNATIVA MAIS SEGURA:
+   try
+     VersaoQRCode := veqr100;
+   except
+     VersaoQRCode := veqr200;
+   end;
+
+INSTRUÇÕES:
+1. Abra o arquivo F_balcao.pas
+2. Localize a linha 10026
+3. Substitua "veqr200" por "veqr100"
+4. Compile e teste a aplicação
+5. Se o erro persistir, verifique as configurações do CSC/IdToken
+
+OBSERVAÇÕES:
+- A versão 100 do QR-Code é mais estável e amplamente suportada
+- O erro de hash geralmente ocorre por incompatibilidade de versão
+- Verifique sempre se o CSC/IdToken está correto para o ambiente atual

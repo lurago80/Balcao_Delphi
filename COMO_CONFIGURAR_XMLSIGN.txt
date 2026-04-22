@@ -1,0 +1,77 @@
+════════════════════════════════════════════════════════════════
+  COMO CONFIGURAR XMLSIGN NA APLICAÇÃO DIGISAT
+════════════════════════════════════════════════════════════════
+
+ONDE ENCONTRAR A CONFIGURAÇÃO XMLSIGN:
+════════════════════════════════════════════════════════════════
+
+1. ABRA A APLICAÇÃO "Digisat Suite G5 - Pedidos"
+
+2. PROCURE POR UMA DESSAS OPÇÕES NO MENU:
+   - Configurações > NFCe
+   - Parâmetros > NFCe
+   - Configurações Fiscais > NFCe
+   - Setup > NFCe
+   - Configurações > Fiscal
+   - Parâmetros > Fiscal
+
+3. DENTRO DA TELA DE CONFIGURAÇÃO NFCe, PROCURE POR:
+   - XMLSIGN
+   - Biblioteca XML
+   - Tipo de XML
+   - Assinatura XML
+   - XML Sign Library
+   - SSL XML Sign Library
+
+4. CONFIGURE O VALOR:
+   - Defina para: 0 (msxml5)
+   - Salve as configurações
+   - Reinicie a aplicação
+
+════════════════════════════════════════════════════════════════
+VALORES POSSÍVEIS PARA XMLSIGN:
+════════════════════════════════════════════════════════════════
+
+0 = msxml5 (Microsoft XML 5.0) - RECOMENDADO
+1 = msxml6 (Microsoft XML 6.0) - ALTERNATIVA
+2 = libxml2 (LibXML2) - ÚLTIMA OPÇÃO
+
+════════════════════════════════════════════════════════════════
+SE NÃO ENCONTRAR A CONFIGURAÇÃO:
+════════════════════════════════════════════════════════════════
+
+1. VERIFIQUE O BANCO DE DADOS DIRETAMENTE:
+   - Abra o banco de dados (Firebird)
+   - Procure pela tabela de configurações
+   - Procure pelo campo XMLSIGN
+   - Altere o valor para 0
+
+2. VERIFIQUE O ARQUIVO DE CONFIGURAÇÃO:
+   - Procure por arquivos .ini ou .cfg
+   - Procure por XMLSIGN
+   - Altere o valor para 0
+
+3. VERIFIQUE O REGISTRO DO WINDOWS:
+   - Abra o Regedit
+   - Procure por XMLSIGN
+   - Altere o valor para 0
+
+════════════════════════════════════════════════════════════════
+TESTE APÓS CONFIGURAR:
+════════════════════════════════════════════════════════════════
+
+1. Salve as configurações
+2. Reinicie a aplicação
+3. Tente emitir uma NFCe de teste
+4. O erro "XmlNode não pode ser nulo" deve estar resolvido!
+
+════════════════════════════════════════════════════════════════
+SE AINDA NÃO FUNCIONAR:
+════════════════════════════════════════════════════════════════
+
+1. Teste com XMLSIGN = 1 (msxml6)
+2. Teste com XMLSIGN = 2 (libxml2)
+3. Verifique se o certificado está funcionando
+4. Verifique se todas as DLLs estão na pasta correta
+
+════════════════════════════════════════════════════════════════

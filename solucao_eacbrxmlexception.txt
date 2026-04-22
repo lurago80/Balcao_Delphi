@@ -1,0 +1,115 @@
+SOLUÇÃO PARA EACBrXmlException - "XmlNode não pode ser nulo"
+===========================================================
+
+ERRO IDENTIFICADO:
+=================
+
+**Tipo:** EACBrXmlException
+**Mensagem:** "XmlNode não pode ser nulo"
+**Local:** Linha 7916 - dm1.ACBrNFe1.NotasFiscais.GerarNFe
+
+CAUSA RAIZ:
+===========
+
+O erro "XmlNode não pode ser nulo" indica que há um **nó XML nulo** durante a geração da NFC-e. Isso geralmente acontece quando:
+
+1. **Dados incompletos** na estrutura da NFC-e
+2. **Campos obrigatórios** não preenchidos
+3. **Referências nulas** em objetos XML
+4. **Configurações incorretas** do ACBrNFe
+
+CORREÇÃO APLICADA:
+=================
+
+1. **Verificação de dados antes da geração:**
+   ```pascal
+   if DM1.qryNFCE_D.RecordCount = 0 then
+   begin
+     ShowMessage('Erro: Nenhum item encontrado na venda!');
+     Exit;
+   end;
+   ```
+
+2. **Limpeza e reconfiguração:**
+   ```pascal
+   dm1.ACBrNFe1.NotasFiscais.Clear;
+   ```
+
+3. **Tratamento específico para EACBrXmlException:**
+   ```pascal
+   except
+     on E: EACBrXmlException do
+     begin
+       ShowMessage('Erro XML na geração da NFC-e:' + #13#10 +
+                  'Mensagem: ' + E.Message + #13#10 +
+                  'Verifique se todos os dados estão preenchidos corretamente.' + #13#10 +
+                  'Itens: ' + IntToStr(DM1.qryNFCE_D.RecordCount));
+       Exit;
+     end;
+   ```
+
+POSSÍVEIS CAUSAS ESPECÍFICAS:
+============================
+
+1. **Emitente não configurado:**
+   - CPF/CNPJ vazio
+   - Razão social vazia
+   - Endereço incompleto
+
+2. **Itens da venda com problemas:**
+   - Produto sem descrição
+   - Preço zero ou negativo
+   - NCM inválido
+
+3. **Cliente com dados inválidos:**
+   - CPF/CNPJ mal formatado
+   - Nome vazio
+
+4. **Configurações do ACBrNFe:**
+   - Certificado inválido
+   - CSC/IdToken incorretos
+   - Ambiente mal configurado
+
+INSTRUÇÕES PARA TESTE:
+=====================
+
+1. **Compile o projeto** com a correção
+2. **Execute a aplicação**
+3. **Faça uma venda com PIX**
+4. **Observe se o erro persiste**
+
+**Se o erro persistir:**
+- Verifique se todos os dados estão preenchidos
+- Verifique as configurações do emitente
+- Verifique se os produtos têm todos os campos obrigatórios
+
+**Se funcionar:**
+- A correção resolveu o problema
+- O PIX deve funcionar normalmente
+
+SOLUÇÕES ADICIONAIS (se necessário):
+===================================
+
+1. **Verificar dados do emitente:**
+   - CPF/CNPJ válido
+   - Razão social preenchida
+   - Endereço completo
+
+2. **Verificar produtos:**
+   - Descrição preenchida
+   - Preço válido
+   - NCM correto
+
+3. **Verificar cliente:**
+   - CPF/CNPJ válido
+   - Nome preenchido
+
+4. **Reinstalar ACBrNFe:**
+   - Se o problema persistir
+   - Verificar versão compatível
+
+ARQUIVO MODIFICADO:
+==================
+- F_balcao.pas (linhas 7917-7947)
+
+STATUS: 🔧 CORREÇÃO APLICADA - AGUARDANDO TESTE

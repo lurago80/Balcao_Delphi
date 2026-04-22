@@ -1,0 +1,164 @@
+═══════════════════════════════════════════════════════════════════
+  SOLUÇÃO DEFINITIVA - DLL ACBrLibNFe.dll para NFCe (64 bits)
+═══════════════════════════════════════════════════════════════════
+
+PROBLEMA:
+- Erro "XmlNode não pode ser nulo" na máquina do cliente
+- Falta a DLL ACBrLibNFe.dll para NFCe funcionar
+
+═══════════════════════════════════════════════════════════════════
+OPÇÃO 1: BAIXAR DLL PRÉ-COMPILADA (MAIS RÁPIDO)
+═══════════════════════════════════════════════════════════════════
+
+1. Acesse o site do ACBr Pro:
+   https://projetoacbr.com.br/pro/downloads/acbrlibnfe/
+
+2. Se você tem assinatura do ACBr Pro:
+   - Faça login
+   - Baixe a versão 64 bits da ACBrLibNFe.dll
+   - Copie para a pasta do executável (onde está o .exe)
+
+3. Se NÃO tem assinatura:
+   - Acesse o fórum do ACBr: https://projetoacbr.com.br/forum/
+   - Procure por "ACBrLibNFe.dll 64 bits download"
+   - Muitos usuários compartilham versões compiladas
+
+═══════════════════════════════════════════════════════════════════
+OPÇÃO 2: COMPILAR A DLL NO DELPHI (RECOMENDADO)
+═══════════════════════════════════════════════════════════════════
+
+PASSO 1: Baixar o código-fonte do ACBr
+---------------------------------------
+1. Acesse: https://sourceforge.net/projects/acbr/
+   OU
+   https://github.com/ProjetoACBr/ACBr
+
+2. Baixe o arquivo completo (Download ZIP)
+
+3. Extraia o arquivo em: C:\ACBr
+
+
+PASSO 2: Instalar componentes ACBr no Delphi
+---------------------------------------
+1. Abra o Delphi
+
+2. Vá em: Tools > Options > Environment Variables
+
+3. Adicione variável:
+   Nome: ACBrLib
+   Valor: C:\ACBr
+
+4. Vá em: Component > Install Packages
+
+5. Procure pelos pacotes do ACBr NFe:
+   - ACBrDFeComum
+   - ACBrNFe
+   - ACBrNFeDANFe
+
+6. Se não estiver instalado, instale manualmente:
+   - Vá em: File > Open Project
+   - Navegue até: C:\ACBr\Pacotes\Delphi\ACBrNFe\ACBr_NFe.dpk
+   - Compile: Project > Compile
+   - Instale: Project > Install
+
+
+PASSO 3: Compilar a DLL ACBrLibNFe
+---------------------------------------
+1. No Delphi, abra o projeto da DLL:
+   File > Open > C:\ACBr\Projetos\ACBrLib\NFe\ACBrLibNFe.dpr
+
+2. Configure para 64 bits:
+   - Project > Options
+   - Selecione "Target" > "Windows 64-bit"
+   - Em "Delphi Compiler", marque "64-bit Windows"
+   - Clique em "OK"
+
+3. Compile o projeto:
+   - Project > Build ACBrLibNFe
+   - Aguarde a compilação
+
+4. A DLL será gerada em:
+   C:\ACBr\Projetos\ACBrLib\NFe\bin\Win64\ACBrLibNFe.dll
+
+
+PASSO 4: Copiar DLL para o sistema
+---------------------------------------
+1. Copie a DLL gerada para:
+   C:\Delphi9 Informatica\Balcao - G5\BalcaoNovoPedido\ACBrLibNFe.dll
+
+2. Se não souber a pasta exata, copie para:
+   - Pasta onde está o .exe da aplicação
+   - C:\Windows\System32 (backup)
+
+3. Reinicie a aplicação
+
+
+═══════════════════════════════════════════════════════════════════
+OPÇÃO 3: USAR COMPONENTES NATIVOS (SEM DLL)
+═══════════════════════════════════════════════════════════════════
+
+Analisando seu código F_balcao.pas, você JÁ ESTÁ USANDO componentes
+nativos do ACBr:
+
+- ACBrNFe1 (componente visual)
+- ACBrNFeDANFCEFR1
+- ACBrNFeDANFeESCPOS1
+
+VOCÊ NÃO PRECISA DA DLL!
+
+O problema pode ser:
+1. Componentes ACBr desatualizados
+2. Bibliotecas XML faltando
+3. Certificado digital com problema
+
+═══════════════════════════════════════════════════════════════════
+DIAGNÓSTICO DO ERRO REAL
+═══════════════════════════════════════════════════════════════════
+
+O erro "XmlNode não pode ser nulo" na máquina do CLIENTE pode ser:
+
+1. MSXML5.DLL desatualizada ou faltando
+   - Copie msxml5.dll e msxml5r.dll para a pasta do exe
+
+2. LIBXML2.DLL incompatível
+   - Verifique a versão de libxml2.dll
+   - Teste com versão mais recente
+
+3. Visual C++ Redistributable faltando
+   - Instale: vc_redist.x64.exe
+   - Download: https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+4. Certificado digital não encontrado
+   - Verifique se o certificado está acessível na máquina do cliente
+
+
+═══════════════════════════════════════════════════════════════════
+TESTE RÁPIDO
+═══════════════════════════════════════════════════════════════════
+
+1. Na máquina do CLIENTE, copie TODAS as DLLs da sua máquina:
+   - msxml5.dll e msxml5r.dll
+   - libxml2.dll
+   - libeay32.dll e ssleay32.dll
+   - iconv.dll
+   - zlib1.dll
+
+2. Instale Visual C++ Redistributable 2015-2022 (x64)
+
+3. Teste novamente
+
+
+═══════════════════════════════════════════════════════════════════
+PRÓXIMOS PASSOS
+═══════════════════════════════════════════════════════════════════
+
+Qual opção você prefere seguir?
+
+A) Compilar a DLL no Delphi (mais confiável)
+B) Baixar DLL pré-compilada (mais rápido)
+C) Resolver o problema sem DLL (investigar causa raiz)
+
+Me avise qual caminho seguir que eu te ajudo em cada passo!
+
+═══════════════════════════════════════════════════════════════════
+

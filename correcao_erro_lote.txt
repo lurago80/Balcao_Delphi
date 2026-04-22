@@ -1,0 +1,95 @@
+CORREÇÃO PARA ERRO "Nenhuma NF-e adicionada ao Lote"
+===================================================
+
+ERRO IDENTIFICADO:
+=================
+
+**Mensagem:** "ERRO: Nenhuma NF-e adicionada ao Lote"
+**Causa:** A NFC-e foi gerada, mas não foi adicionada corretamente ao lote para envio
+
+PROGRESSO ALCANÇADO:
+===================
+
+✅ **Erro "XmlNode não pode ser nulo"** - RESOLVIDO
+✅ **Erro de compilação** - RESOLVIDO  
+✅ **NFC-e sendo gerada** - FUNCIONANDO
+❌ **NFC-e não adicionada ao lote** - NOVO PROBLEMA
+
+CAUSA RAIZ:
+===========
+
+O erro "Nenhuma NF-e adicionada ao Lote" indica que:
+1. A NFC-e foi gerada com sucesso
+2. Mas não foi adicionada ao lote para envio
+3. Isso pode acontecer quando o XML está vazio ou corrompido
+
+CORREÇÃO APLICADA:
+=================
+
+Adicionadas validações antes do envio:
+
+```pascal
+// Verificar se a nota foi gerada corretamente antes de enviar
+if dm1.ACBrNFe1.NotasFiscais.Count = 0 then
+begin
+  ShowMessage('Erro: Nenhuma nota fiscal foi gerada!');
+  Exit;
+end;
+
+// Verificar se o XML não está vazio
+if Trim(dm1.ACBrNFe1.NotasFiscais.Items[0].XML) = '' then
+begin
+  ShowMessage('Erro: XML da nota fiscal está vazio!');
+  Exit;
+end;
+```
+
+FLUXO DE VALIDAÇÃO:
+==================
+
+1. **Gerar NFC-e** → `dm1.ACBrNFe1.NotasFiscais.GerarNFe`
+2. **Assinar NFC-e** → `dm1.ACBrNFe1.NotasFiscais.Assinar`
+3. **Verificar se foi gerada** → `Count = 0`
+4. **Verificar se XML não está vazio** → `XML = ''`
+5. **Enviar NFC-e** → `DM1.ACBrNFe1.Enviar`
+
+POSSÍVEIS CAUSAS DO PROBLEMA:
+============================
+
+1. **XML vazio ou corrompido:**
+   - Dados incompletos na NFC-e
+   - Problemas na geração do XML
+
+2. **Configurações do ACBrNFe:**
+   - Certificado digital inválido
+   - CSC/IdToken incorretos
+
+3. **Dados da venda:**
+   - Itens sem informações obrigatórias
+   - Cliente com dados inválidos
+
+INSTRUÇÕES PARA TESTE:
+=====================
+
+1. **Compile o projeto** com a correção
+2. **Execute a aplicação**
+3. **Faça uma venda com PIX**
+4. **Observe as mensagens** que aparecerem:
+
+   **Se aparecer "Nenhuma nota fiscal foi gerada":**
+   - Problema na geração da NFC-e
+   - Verificar dados da venda
+
+   **Se aparecer "XML da nota fiscal está vazio":**
+   - Problema na geração do XML
+   - Verificar configurações do ACBrNFe
+
+   **Se não aparecer erro:**
+   - A NFC-e foi gerada e enviada com sucesso
+   - O PIX deve funcionar normalmente
+
+ARQUIVO MODIFICADO:
+==================
+- F_balcao.pas (linhas 7953-7968)
+
+STATUS: 🔧 CORREÇÃO APLICADA - AGUARDANDO TESTE

@@ -1,0 +1,98 @@
+════════════════════════════════════════════════════════════════
+  TIPOS DE EMISSÃO ACBr - EXPLICAÇÃO DETALHADA
+════════════════════════════════════════════════════════════════
+
+PROBLEMA IDENTIFICADO:
+- TIPO_EMISSAO = 4 (INCORRETO)
+- Deve ser 0, 1, 2 ou 3
+
+════════════════════════════════════════════════════════════════
+VALORES CORRETOS PARA TIPO_EMISSAO:
+════════════════════════════════════════════════════════════════
+
+0 = teNormal (Emissão Normal)
+   - Emissão padrão
+   - Usa certificado digital
+   - Envia para SEFAZ
+   - Mais comum e estável
+
+1 = teContingencia (Contingência)
+   - Usado quando há problemas na SEFAZ
+   - Emite offline
+   - Envia depois quando SEFAZ voltar
+   - Requer configuração específica
+
+2 = teSCAN (SCAN - Sistema de Contingência do Ambiente Nacional)
+   - Contingência específica do Brasil
+   - Usado em casos de falha nacional
+   - Requer configuração especial
+
+3 = teDPEC (DPEC - Declaração Prévia de Emissão em Contingência)
+   - Contingência com DPEC
+   - Usado em casos específicos
+   - Requer configuração especial
+
+════════════════════════════════════════════════════════════════
+VALOR RECOMENDADO:
+════════════════════════════════════════════════════════════════
+
+TIPO_EMISSAO = 0 (teNormal) - RECOMENDADO
+- Mais estável e confiável
+- Funciona na maioria dos casos
+- Usa certificado digital normalmente
+- Envia para SEFAZ automaticamente
+
+════════════════════════════════════════════════════════════════
+COMO CORRIGIR:
+════════════════════════════════════════════════════════════════
+
+1. No SQL Manager:
+   - Vá para a tabela VENDAS_PARAMETROS
+   - Encontre o campo TIPO_EMISSAO
+   - Altere de 4 para 0
+   - Salve as alterações (Commit)
+
+2. Reinicie o sistema
+3. Teste a emissão de NFCe
+
+════════════════════════════════════════════════════════════════
+OUTRAS CONFIGURAÇÕES RELACIONADAS:
+════════════════════════════════════════════════════════════════
+
+CRYPTLIB (Biblioteca de Criptografia):
+- 0 = cryOpenSSL
+- 1 = cryCapicom
+- 2 = cryWinCrypt
+- 3 = cryOpenSSLWin
+
+HTTPLIB (Biblioteca HTTP):
+- 0 = httpOpenSSL
+- 1 = httpWinHttp
+- 2 = httpWinInet
+
+XMLSIGN (Biblioteca XML):
+- 0 = msxml5
+- 1 = msxml6
+- 2 = libxml2
+
+════════════════════════════════════════════════════════════════
+CONFIGURAÇÃO RECOMENDADA:
+════════════════════════════════════════════════════════════════
+
+TIPO_EMISSAO = 0 (teNormal)
+CRYPTLIB = 0 (cryOpenSSL)
+HTTPLIB = 0 (httpOpenSSL)
+XMLSIGN = 0 (msxml5)
+AMBIENTE = 0 (Homologação) ou 1 (Produção)
+
+════════════════════════════════════════════════════════════════
+TESTE APÓS CORREÇÃO:
+════════════════════════════════════════════════════════════════
+
+1. Altere TIPO_EMISSAO para 0
+2. Salve as alterações
+3. Reinicie o sistema
+4. Tente emitir uma NFCe de teste
+5. O erro "XmlNode não pode ser nulo" deve estar resolvido!
+
+════════════════════════════════════════════════════════════════

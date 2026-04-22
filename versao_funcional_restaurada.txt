@@ -1,0 +1,65 @@
+VERSÃO FUNCIONAL RESTAURADA
+===========================
+
+PROBLEMA IDENTIFICADO:
+=====================
+
+As validações que adicionei para diagnosticar o erro "XmlNode não pode ser nulo" 
+estavam causando problemas na geração da NFC-e, fazendo com que o erro aparecesse 
+até na sua máquina.
+
+AÇÃO TOMADA:
+============
+
+✅ **REVERTIDO** para a versão que estava funcionando
+✅ **REMOVIDAS** todas as validações de diagnóstico
+✅ **MANTIDAS** apenas as correções do PIX
+
+CÓDIGO ATUAL (FUNCIONAL):
+========================
+
+```pascal
+try
+  dm1.ACBrNFe1.NotasFiscais.GerarNFe;
+  
+  dm1.ACBrNFe1.NotasFiscais.Assinar;
+  if DM1.ACBrNFe1.Enviar('1', False, True) then
+    sTransmitida;
+except
+  // tratamento de erro original
+end;
+```
+
+CORREÇÕES MANTIDAS:
+==================
+
+✅ **PIX para NFC-e:** `tPag := fpDinheiro;` (linha 7817)
+✅ **PIX para Cupom:** `cMP := mpOutros;` (linha 7118)
+✅ **Correção SQL:** `PRODUTOESERVICO` em vez de `PRODUTO`
+✅ **Correção header:** Removido `image.png` do início do arquivo
+
+STATUS ATUAL:
+=============
+
+🟢 **VERSÃO FUNCIONAL RESTAURADA**
+- PIX deve funcionar normalmente
+- NFC-e deve ser gerada e enviada
+- Sem validações que causam problemas
+
+PRÓXIMOS PASSOS:
+===============
+
+1. **Compile o projeto** com esta versão
+2. **Teste uma venda com PIX**
+3. **Verifique se funciona** como antes
+
+Se ainda der erro, o problema pode estar em:
+- Configurações do ACBrNFe
+- Certificado digital
+- Dados da venda específica
+
+ARQUIVO MODIFICADO:
+==================
+- F_balcao.pas (linhas 7916-7921)
+
+STATUS: ✅ VERSÃO FUNCIONAL RESTAURADA

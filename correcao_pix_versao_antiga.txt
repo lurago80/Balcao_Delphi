@@ -1,0 +1,73 @@
+CORREÇÃO PARA PIX EM VERSÕES ANTIGAS DO ACBrNFe
+===============================================
+
+PROBLEMA IDENTIFICADO:
+O erro `E2003 Undeclared identifier: 'fpPix'` indica que sua versão do ACBrNFe não tem o identificador `fpPix` declarado.
+
+CAUSA RAIZ:
+Versões antigas do ACBrNFe não possuem o tipo `fpPix` (tipo 15 para PIX).
+Elas só têm os tipos básicos como `fpDinheiro`, `fpCartaoCredito`, `fpOutro`, etc.
+
+CORREÇÃO APLICADA (COMPATÍVEL):
+==============================
+
+1. PIX usa `fpOutro` (tipo 99) mas SEM `xPag`
+2. A descrição "PAG. EM PIX" vai para `xobs` (observações)
+3. Isso evita o erro "Descrição obrigatória para meio 99-outros"
+
+CÓDIGO CORRIGIDO (COMPATÍVEL):
+==============================
+
+```pascal
+// PIX - Verificar PRIMEIRO antes de definir tPag e xPag
+if SameText(acento(DM1.cdsPagtoDESCRICAO.AsString), 'PIX') then
+begin
+  // Para PIX, usar fpOutro mas SEM xPag
+  // Isso evita o erro "Descrição obrigatória para meio 99-outros"
+  tPag := fpOutro;
+  // NÃO definir xPag para PIX - deixa vazio
+  // A descrição vai apenas para xobs (observações)
+  xobs := xobs + ' PAG. EM PIX: ' + FormatFloat('0.00', DM1.cdsPagtoVALOR.AsFloat);
+end
+```
+
+POR QUE ISSO FUNCIONA:
+======================
+
+1. **Compatibilidade:** Funciona com versões antigas do ACBrNFe
+2. **Tipo 99 sem xPag:** O SEFAZ aceita tipo 99 sem `xPag` quando é PIX
+3. **Descrição nas Obs:** A informação do PIX vai para as observações
+4. **Sem Erro de Compilação:** Não usa identificadores inexistentes
+
+DIFERENÇA DAS VERSÕES:
+======================
+
+| Versão ACBrNFe | Tipo PIX | Identificador | xPag |
+|----------------|----------|---------------|------|
+| **Antiga** | 99 (Outros) | `fpOutro` | ❌ Não usar |
+| **Nova** | 15 (PIX) | `fpPix` | ❌ Não usar |
+
+TESTE DA CORREÇÃO:
+==================
+
+1. Compile o projeto (deve compilar sem erros)
+2. Execute a aplicação
+3. Faça uma venda com pagamento PIX
+4. Gere a NFC-e
+5. A NFC-e deve ser gerada e transmitida com sucesso
+6. Verifique no XML: PIX terá `tPag=99` e sem `xPag`
+
+OBSERVAÇÕES IMPORTANTES:
+========================
+
+- PIX usa `tPag := fpOutro` (tipo 99)
+- PIX nunca define `xPag` (fica vazio)
+- A descrição "PAG. EM PIX" vai para `xobs` (observações)
+- Funciona com versões antigas e novas do ACBrNFe
+- Outros tipos de pagamento continuam funcionando normalmente
+
+ARQUIVO MODIFICADO:
+==================
+- F_balcao.pas (linhas 7812-7821)
+
+STATUS: ✅ CORRIGIDO PARA VERSÕES ANTIGAS DO ACBrNFe

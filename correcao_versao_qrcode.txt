@@ -1,0 +1,73 @@
+CORREÇÃO PARA ERRO "VERSÃO DO QR-CODE NÃO SUPORTADA"
+====================================================
+
+PROBLEMA ATUAL:
+O erro "Rejeição: Erro não catalogado (Versão do QR-Code não suportada)" indica que a versão do QR-Code configurada não é aceita pelo SEFAZ.
+
+CORREÇÕES IMPLEMENTADAS:
+========================
+
+1. SISTEMA DE FALLBACK PARA VERSÕES:
+   - Tenta primeiro veqr200 (mais recente)
+   - Se falhar, tenta veqr100
+   - Se falhar, tenta veqr1 (mais antiga)
+   - Se todas falharem, usa a versão padrão do componente
+
+2. CÓDIGO IMPLEMENTADO:
+   ```pascal
+   // 1. Configurar versão do QR-Code
+   // Tentar diferentes versões para encontrar a compatível
+   try
+     // Primeiro tenta versão 200 (mais recente)
+     DM1.ACBrNFe1.Configuracoes.Geral.VersaoQRCode := veqr200;
+   except
+     try
+       // Se falhar, tenta versão 100
+       DM1.ACBrNFe1.Configuracoes.Geral.VersaoQRCode := veqr100;
+     except
+       try
+         // Se falhar, tenta versão 1 (mais antiga)
+         DM1.ACBrNFe1.Configuracoes.Geral.VersaoQRCode := veqr1;
+       except
+         // Se todas falharem, deixa o componente usar a versão padrão
+         // Não define VersaoQRCode para usar a configuração padrão
+       end;
+     end;
+   end;
+   ```
+
+ALTERNATIVAS SE O PROBLEMA PERSISTIR:
+=====================================
+
+1. REMOVER CONFIGURAÇÃO DE VERSÃO:
+   Se o problema persistir, comente a configuração de versão:
+   ```pascal
+   // Comentar toda a seção de configuração de versão
+   // DM1.ACBrNFe1.Configuracoes.Geral.VersaoQRCode := veqr200;
+   ```
+
+2. VERIFICAR VERSÃO DO ACBrNFe:
+   - Versões muito antigas podem não suportar veqr200
+   - Verificar se a versão do ACBrNFe é compatível
+
+3. CONFIGURAÇÃO MANUAL NO FORMULÁRIO:
+   - Verificar se há configuração de versão do QR-Code no formulário de configuração
+   - Pode ser necessário configurar manualmente no sistema
+
+4. VERIFICAR CONFIGURAÇÃO DO SEFAZ:
+   - Verificar se o SEFAZ da sua região suporta a versão do QR-Code
+   - Alguns SEFAZ podem ter restrições específicas
+
+TESTE DA CORREÇÃO:
+==================
+
+1. Compile o projeto
+2. Execute a aplicação
+3. Tente gerar uma NFC-e
+4. Se o erro persistir, use a alternativa 1 (comentar a configuração)
+
+OBSERVAÇÕES:
+============
+- O sistema de fallback tenta diferentes versões automaticamente
+- Se nenhuma versão específica funcionar, usa a padrão do componente
+- Esta abordagem é compatível com diferentes versões do ACBrNFe

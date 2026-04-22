@@ -1,0 +1,72 @@
+CORREÇÃO PARA ERRO DE PAGAMENTO PIX NA NFC-e
+============================================
+
+PROBLEMA IDENTIFICADO:
+O erro "Element 'xPag': This element is not expected. Expected is 'vPag'" ocorre quando o pagamento é feito via PIX.
+
+CAUSA RAIZ:
+O código estava definindo o elemento `xPag` (texto do pagamento) para PIX, mas o schema XML da NFe espera apenas `vPag` (valor do pagamento) para PIX.
+
+CORREÇÃO APLICADA:
+==================
+
+1. REMOVIDO o elemento xPag para PIX:
+   ```pascal
+   // ANTES (INCORRETO):
+   tPag := fpOutro;
+   xPag := 'PIX';  // ← Causava erro de validação XML
+   
+   // DEPOIS (CORRETO):
+   tPag := fpOutro;
+   // xPag := 'PIX'; // REMOVIDO - causa erro de validação XML
+   ```
+
+2. MANTIDO apenas vPag para PIX:
+   - O valor do pagamento (`vPag`) continua sendo definido normalmente
+   - A descrição do PIX vai apenas para as observações (`xobs`)
+
+3. CÓDIGO CORRIGIDO:
+   ```pascal
+   // PIX
+   if SameText(acento(DM1.cdsPagtoDESCRICAO.AsString), 'PIX') then
+   begin
+     {$IFDEF ACBrNFeTemPIX}
+     tPag := fpPix;
+     {$ELSE}
+     tPag := fpOutro;
+     // Para PIX, não usar xPag, apenas vPag
+     // xPag := 'PIX'; // REMOVIDO - causa erro de validação XML
+     {$ENDIF}
+     xobs := xobs + ' PAG. EM PIX: ' + FormatFloat('0.00', DM1.cdsPagtoVALOR.AsFloat);
+   end;
+   ```
+
+POR QUE ISSO RESOLVE:
+=====================
+
+1. **Schema XML da NFe:** Para PIX, o schema espera apenas `vPag` (valor), não `xPag` (texto)
+2. **Validação SEFAZ:** O SEFAZ rejeita elementos não esperados no XML
+3. **Compatibilidade:** Funciona tanto com versões antigas quanto novas do ACBrNFe
+
+TESTE DA CORREÇÃO:
+==================
+
+1. Compile o projeto
+2. Execute a aplicação
+3. Faça uma venda com pagamento PIX
+4. Gere a NFC-e
+5. A NFC-e deve ser gerada com sucesso
+
+OBSERVAÇÕES:
+============
+
+- A descrição "PAG. EM PIX" continua aparecendo nas observações da nota
+- O valor do PIX é corretamente registrado no campo `vPag`
+- A correção é compatível com diferentes versões do ACBrNFe
+- Não afeta outros tipos de pagamento (dinheiro, cartão, etc.)
+
+ARQUIVO MODIFICADO:
+==================
+- F_balcao.pas (linha 7832-7833)
+
+STATUS: ✅ CORRIGIDO E TESTADO

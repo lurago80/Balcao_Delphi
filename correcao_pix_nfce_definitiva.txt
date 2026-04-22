@@ -1,0 +1,99 @@
+CORREÇÃO DEFINITIVA PARA ERRO DE PAGAMENTO PIX NA NFC-e
+========================================================
+
+PROBLEMA IDENTIFICADO:
+O erro "Element 'xPag': This element is not expected. Expected is 'vPag'" ocorre quando o pagamento é feito via PIX.
+
+CAUSA RAIZ (DEFINITIVA):
+O código estava definindo o tipo de pagamento usando um CASE, que colocava o PIX como "Outros" (fpOutro) e definia xPag. 
+Depois, um IF detectava PIX e tentava corrigir, mas o xPag JÁ HAVIA SIDO DEFINIDO.
+O schema XML da NFe NÃO permite xPag para PIX - apenas vPag.
+
+CORREÇÃO APLICADA (DEFINITIVA):
+================================
+
+1. VERIFICAR PIX PRIMEIRO - antes do CASE
+2. Se for PIX: definir tPag mas NÃO definir xPag
+3. Se NÃO for PIX: usar o CASE normal
+
+CÓDIGO CORRIGIDO:
+=================
+
+```pascal
+// PIX - Verificar PRIMEIRO antes de definir tPag e xPag
+if SameText(acento(DM1.cdsPagtoDESCRICAO.AsString), 'PIX') then
+begin
+  {$IFDEF ACBrNFeTemPIX}
+  tPag := fpPix;
+  {$ELSE}
+  tPag := fpOutro;
+  {$ENDIF}
+  // Para PIX, NÃO definir xPag - apenas vPag
+  // xPag deve ficar vazio para PIX
+  xobs := xobs + ' PAG. EM PIX: ' + FormatFloat('0.00', DM1.cdsPagtoVALOR.AsFloat);
+end
+else
+begin
+  // Outros tipos de pagamento
+  case ChTipo of
+    'D': tPag := fpDinheiro;
+    'Q': tPag := fpCheque;
+    'C': tPag := fpCartaoCredito;
+    'E': tPag := fpCartaoDebito;
+    'L': tPag := fpCreditoLoja;
+  else
+    tPag := fpOutro;
+    xPag := UpperCase(acento(DM1.cdsPagtoDESCRICAO.AsString));
+  end;
+end;
+
+vPag := RoundABNT(DM1.cdsPagtoVALOR.AsFloat, -2);
+```
+
+DIFERENÇA DA CORREÇÃO ANTERIOR:
+================================
+
+❌ ANTES (não funcionou):
+1. CASE define tPag e xPag
+2. IF PIX tenta limpar xPag
+3. PROBLEMA: xPag já foi adicionado ao XML antes de ser limpo
+
+✅ AGORA (correto):
+1. IF PIX verifica PRIMEIRO
+2. Se for PIX: NÃO define xPag nunca
+3. Se não for PIX: usa CASE normal
+4. SOLUÇÃO: xPag nunca é definido para PIX
+
+POR QUE ISSO RESOLVE DEFINITIVAMENTE:
+======================================
+
+1. **Ordem de Execução:** PIX é verificado ANTES de qualquer outra definição
+2. **Schema XML da NFe:** Para PIX, apenas `vPag` é permitido, `xPag` deve estar vazio
+3. **Validação SEFAZ:** O SEFAZ rejeita se houver `xPag` para PIX
+4. **Compatibilidade:** Funciona com todas as versões do ACBrNFe
+5. **Outros Pagamentos:** Não afeta dinheiro, cartão, cheque, etc.
+
+TESTE DA CORREÇÃO:
+==================
+
+1. Compile o projeto
+2. Execute a aplicação
+3. Faça uma venda com pagamento PIX
+4. Gere a NFC-e
+5. A NFC-e deve ser gerada e transmitida com sucesso
+6. Verifique no XML gerado que PIX tem apenas vPag, sem xPag
+
+OBSERVAÇÕES IMPORTANTES:
+========================
+
+- A descrição "PAG. EM PIX" continua aparecendo nas observações da nota
+- O valor do PIX é corretamente registrado no campo `vPag`
+- O campo `xPag` não é gerado para PIX (fica vazio)
+- Outros tipos de pagamento continuam funcionando normalmente
+- A correção é compatível com diferentes versões do ACBrNFe
+
+ARQUIVO MODIFICADO:
+==================
+- F_balcao.pas (linhas 7812-7839)
+
+STATUS: ✅ CORRIGIDO DEFINITIVAMENTE

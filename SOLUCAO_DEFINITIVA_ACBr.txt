@@ -1,0 +1,81 @@
+════════════════════════════════════════════════════════════════
+  SOLUÇÃO DEFINITIVA - ERRO XMLNODE (CAUSA RAIZ IDENTIFICADA)
+════════════════════════════════════════════════════════════════
+
+PROBLEMA IDENTIFICADO:
+- ACBr compilado SEM suporte completo ($DEFINE DFE_SEM_OPENSSL)
+- XMLSIGN = 1 não funciona (erro de compilação)
+- XMLSIGN = 0 e 2 dão erro "XmlNode não pode ser nulo"
+
+════════════════════════════════════════════════════════════════
+CAUSA RAIZ:
+════════════════════════════════════════════════════════════════
+
+O ACBr foi compilado com limitações:
+- $DEFINE DFE_SEM_OPENSSL - Sem suporte OpenSSL completo
+- $DEFINE DFE_SEM_XMLSEC - Sem suporte XMLSec
+
+Isso causa:
+- Erro "XmlNode não pode ser nulo" com XMLSIGN = 0 e 2
+- Erro de compilação com XMLSIGN = 1
+
+════════════════════════════════════════════════════════════════
+SOLUÇÕES DEFINITIVAS:
+════════════════════════════════════════════════════════════════
+
+SOLUÇÃO 1 - ATUALIZAR ACBr (RECOMENDADO):
+1. Baixe a versão mais recente do ACBr
+2. Recompile o sistema com ACBr atualizado
+3. Instale na máquina do cliente
+4. Teste a emissão de NFCe
+
+SOLUÇÃO 2 - USAR VERSÃO COMPILADA COMPLETA:
+1. Procure por versão do ACBr com suporte completo
+2. Substitua os componentes ACBr
+3. Recompile o sistema
+4. Instale na máquina do cliente
+
+SOLUÇÃO 3 - CONFIGURAÇÃO ALTERNATIVA:
+1. Mantenha XMLSIGN = 0 (msxml5)
+2. Verifique se msxml5.dll está registrada corretamente
+3. Teste com certificado diferente
+4. Verifique se todas as DLLs estão corretas
+
+SOLUÇÃO 4 - CONTATAR SUPORTE:
+1. Entre em contato com o desenvolvedor do sistema
+2. Solicite versão atualizada com ACBr completo
+3. Solicite patch para corrigir o problema
+4. Considere atualização do sistema
+
+════════════════════════════════════════════════════════════════
+CONFIGURAÇÃO ATUAL RECOMENDADA:
+════════════════════════════════════════════════════════════════
+
+TIPO_EMISSAO = 0 (teNormal)
+XMLSIGN = 0 (msxml5)
+CRYPTLIB = 0 (cryOpenSSL)
+HTTPLIB = 0 (httpOpenSSL)
+AMBIENTE = 0 (Homologação) ou 1 (Produção)
+
+════════════════════════════════════════════════════════════════
+TESTE FINAL:
+════════════════════════════════════════════════════════════════
+
+1. Mantenha XMLSIGN = 0 (msxml5)
+2. Verifique se msxml5.dll está registrada:
+   - Abra Prompt de Comando como Administrador
+   - Execute: regsvr32 msxml5.dll
+   - Reinicie o computador
+3. Teste a emissão de NFCe
+4. Se não funcionar, o problema é na versão do ACBr
+
+════════════════════════════════════════════════════════════════
+PRÓXIMOS PASSOS:
+════════════════════════════════════════════════════════════════
+
+1. Teste com msxml5.dll registrada
+2. Se não funcionar, contate o desenvolvedor
+3. Solicite versão atualizada do sistema
+4. Considere atualização do ACBr
+
+════════════════════════════════════════════════════════════════

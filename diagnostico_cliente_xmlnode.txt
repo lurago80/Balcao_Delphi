@@ -1,0 +1,81 @@
+DIAGNÓSTICO PARA ERRO "XmlNode não pode ser nulo" NA MÁQUINA DO CLIENTE
+=======================================================================
+
+PROBLEMA:
+O erro "XmlNode não pode ser nulo" está acontecendo na máquina do cliente, mas funcionou na sua máquina.
+
+POSSÍVEIS CAUSAS:
+================
+
+1. **VERSÃO DO ACBrNFe DIFERENTE**
+   - Sua máquina: Versão mais recente
+   - Cliente: Versão mais antiga
+
+2. **CONFIGURAÇÕES DO SEFAZ DIFERENTES**
+   - Certificados digitais diferentes
+   - CSC/IdToken diferentes
+   - Ambiente (homologação vs produção)
+
+3. **DEPENDÊNCIAS DO SISTEMA**
+   - Bibliotecas XML diferentes
+   - Versões do Delphi diferentes
+   - Componentes ACBr diferentes
+
+4. **CONFIGURAÇÕES DO BANCO DE DADOS**
+   - Dados diferentes nas tabelas
+   - Configurações de parâmetros diferentes
+
+SOLUÇÕES PARA TESTAR:
+====================
+
+1. **VERIFICAR VERSÃO DO ACBrNFe:**
+   Adicione este código temporário na função GerarNFCe:
+   ```pascal
+   ShowMessage('Versão ACBrNFe: ' + DM1.ACBrNFe1.Versao);
+   ```
+
+2. **VERIFICAR CONFIGURAÇÕES:**
+   Adicione este código para verificar as configurações:
+   ```pascal
+   ShowMessage('IdCSC: ' + DM1.ACBrNFe1.Configuracoes.Geral.IdCSC + #13#10 +
+              'CSC: ' + DM1.ACBrNFe1.Configuracoes.Geral.CSC + #13#10 +
+              'Ambiente: ' + IntToStr(Ord(DM1.ACBrNFe1.Configuracoes.Geral.tpAmb)));
+   ```
+
+3. **VERIFICAR DADOS DA VENDA:**
+   Adicione este código para verificar se os dados estão corretos:
+   ```pascal
+   ShowMessage('Cliente: ' + DM1.qryNFCE_MID_CLIENTE.AsString + #13#10 +
+              'Total: ' + FloatToStr(DM1.qryNFCE_MTOTAL.AsFloat) + #13#10 +
+              'Itens: ' + IntToStr(DM1.qryNFCE_D.RecordCount));
+   ```
+
+4. **TESTAR SEM PIX:**
+   Faça uma venda com dinheiro para ver se o erro persiste.
+
+5. **VERIFICAR LOGS:**
+   Procure por arquivos de log do ACBrNFe na pasta do cliente.
+
+CORREÇÃO APLICADA:
+=================
+
+Adicionei validações adicionais na função GerarNFCe:
+- Verifica se a nota foi gerada
+- Verifica se o XML não está vazio
+- Captura erros específicos
+- Mostra mensagens de erro mais detalhadas
+
+INSTRUÇÕES PARA O CLIENTE:
+==========================
+
+1. **Compile o projeto** com as novas validações
+2. **Execute a aplicação**
+3. **Faça uma venda com PIX**
+4. **Observe as mensagens de erro** que aparecerem
+5. **Me envie as mensagens** para análise
+
+ARQUIVO MODIFICADO:
+==================
+- F_balcao.pas (linhas 7933-7961)
+
+STATUS: 🔍 AGUARDANDO DIAGNÓSTICO DO CLIENTE

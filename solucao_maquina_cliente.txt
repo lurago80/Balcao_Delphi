@@ -1,0 +1,87 @@
+SOLUÇÃO PARA ERRO "XmlNode não pode ser nulo" NA MÁQUINA DO CLIENTE
+===================================================================
+
+PROBLEMA IDENTIFICADO:
+O erro está acontecendo especificamente na máquina do cliente, mesmo com:
+- ✅ Mesmo código (funcionou na sua máquina)
+- ✅ Mesmos dados (mesma base de dados)
+- ✅ Mesmo certificado digital
+- ✅ Mesmo ambiente (produção)
+
+CAUSA RAIZ:
+O problema está nas **dependências ou bibliotecas** da máquina do cliente.
+
+SOLUÇÕES PARA TESTAR:
+====================
+
+1. **VERIFICAR BIBLIOTECAS ACBr:**
+   Na pasta do executável, verifique se existem:
+   - ACBrNFe.dll
+   - ACBrUtil.dll
+   - ACBrDFe.dll
+   - ACBrBase.dll
+   - ACBrDFeReport.dll
+
+2. **INSTALAR REDISTRIBUTÁVEIS:**
+   Instale na máquina do cliente:
+   - Microsoft Visual C++ Redistributable 2015-2022 (x64)
+   - Microsoft Visual C++ Redistributable 2015-2022 (x86)
+   - Microsoft .NET Framework 4.8
+
+3. **VERIFICAR REGISTROS DO WINDOWS:**
+   Execute como administrador:
+   ```cmd
+   sfc /scannow
+   DISM /Online /Cleanup-Image /RestoreHealth
+   ```
+
+4. **VERIFICAR DEPENDÊNCIAS:**
+   Use o Dependency Walker ou similar para verificar se todas as DLLs estão sendo carregadas corretamente.
+
+5. **TESTAR COM VALIDAÇÕES:**
+   O código agora tem validações específicas que vão mostrar exatamente onde está o problema:
+   - Verifica se ACBrNFe está inicializado
+   - Verifica se NotasFiscais está funcionando
+   - Verifica se o XML foi gerado
+   - Verifica se o XML tem estrutura válida
+
+CORREÇÃO APLICADA:
+=================
+
+Adicionei validações específicas na função GerarNFCe:
+- Verifica inicialização do ACBrNFe
+- Verifica inicialização do NotasFiscais
+- Limpa notas fiscais antes de gerar
+- Verifica estrutura do XML gerado
+- Mostra mensagens de erro mais detalhadas
+
+INSTRUÇÕES PARA O CLIENTE:
+==========================
+
+1. **Compile o projeto** com as novas validações
+2. **Instale os redistributáveis** mencionados acima
+3. **Execute a aplicação**
+4. **Faça uma venda com PIX**
+5. **Observe as mensagens** que aparecerem
+6. **Me envie as mensagens** para análise
+
+SE O PROBLEMA PERSISTIR:
+========================
+
+1. **Copie todas as DLLs** da sua máquina para a máquina do cliente
+2. **Registre as DLLs** na máquina do cliente:
+   ```cmd
+   regsvr32 ACBrNFe.dll
+   regsvr32 ACBrUtil.dll
+   regsvr32 ACBrDFe.dll
+   regsvr32 ACBrBase.dll
+   ```
+
+3. **Verifique as permissões** da pasta do executável
+4. **Execute como administrador** temporariamente
+
+ARQUIVO MODIFICADO:
+==================
+- F_balcao.pas (linhas 7933-7988)
+
+STATUS: 🔧 AGUARDANDO TESTE COM REDISTRIBUTÁVEIS
